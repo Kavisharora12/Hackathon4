@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700;1,800;1,900&family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-method-get: hsl(var(--method-get));
+  --color-method-post: hsl(var(--method-post));
+  --color-method-put: hsl(var(--method-put));
+  --color-method-patch: hsl(var(--method-patch));
+  --color-method-delete: hsl(var(--method-delete));
+  --color-method-other: hsl(var(--method-other));
+
+  --font-sans: 'Barlow Condensed', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+  --radius-2xl: calc(var(--radius) + 12px);
+}
+
+/* Light mode — Warm off-white bg, deep near-black text, amber accent */
+:root {
+  --background: 35 15% 98%;
+  --foreground: 30 15% 10%;
+  --border: 30 10% 85%;
+  --input: 30 10% 90%;
+  --ring: 35 100% 50%;
+
+  --card: 35 15% 100%;
+  --card-foreground: 30 15% 10%;
+  --card-border: 30 10% 85%;
+
+  --popover: 35 15% 100%;
+  --popover-foreground: 30 15% 10%;
+  --popover-border: 30 10% 85%;
+
+  /* Amber accent */
+  --primary: 35 100% 50%;
+  --primary-foreground: 0 0% 0%;
+  --primary-border: hsl(35, 100%, 40%);
+
+  --secondary: 30 10% 92%;
+  --secondary-foreground: 30 15% 10%;
+  --secondary-border: hsl(30, 10%, 85%);
+
+  --muted: 30 10% 93%;
+  --muted-foreground: 30 10% 45%;
+  --muted-border: hsl(30, 10%, 85%);
+
+  --accent: 35 100% 95%;
+  --accent-foreground: 30 15% 10%;
+  --accent-border: hsl(35, 100%, 85%);
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: hsl(0, 84%, 55%);
+
+  --method-get: 142 71% 38%;
+  --method-post: 45 92% 48%;
+  --method-put: 220 90% 55%;
+  --method-patch: 270 70% 55%;
+  --method-delete: 0 84% 55%;
+  --method-other: 30 10% 45%;
+
+  --radius: 1rem;
+}
+
+/* Dark mode — Warm near-black bg, white text, amber accent */
+.dark {
+  --background: 30 10% 6%;
+  --foreground: 30 10% 96%;
+  --border: 30 10% 15%;
+  --input: 30 10% 15%;
+  --ring: 35 100% 50%;
+
+  --card: 30 10% 8%;
+  --card-foreground: 30 10% 96%;
+  --card-border: 30 10% 15%;
+
+  --popover: 30 10% 8%;
+  --popover-foreground: 30 10% 96%;
+  --popover-border: 30 10% 15%;
+
+  /* Amber accent */
+  --primary: 35 100% 50%;
+  --primary-foreground: 0 0% 0%;
+  --primary-border: hsl(35, 100%, 40%);
+
+  --secondary: 30 10% 12%;
+  --secondary-foreground: 30 10% 96%;
+  --secondary-border: hsl(30, 10%, 18%);
+
+  --muted: 30 10% 10%;
+  --muted-foreground: 30 10% 55%;
+  --muted-border: hsl(30, 10%, 16%);
+
+  --accent: 35 20% 15%;
+  --accent-foreground: 30 10% 96%;
+  --accent-border: hsl(35, 20%, 25%);
+
+  --destructive: 0 70% 55%;
+  --destructive-foreground: 0 0% 97%;
+  --destructive-border: hsl(0, 70%, 48%);
+
+  --method-get: 142 60% 52%;
+  --method-post: 45 90% 55%;
+  --method-put: 220 90% 65%;
+  --method-patch: 270 80% 68%;
+  --method-delete: 0 80% 62%;
+  --method-other: 30 10% 55%;
+
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    letter-spacing: -0.01em;
+  }
+
+  /* Tight scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+
+@keyframes grid-pan {
+  0% { background-position: 0px 0px; }
+  100% { background-position: 40px 40px; }
+}
+
+.animate-grid-pan {
+  animation: grid-pan 6s linear infinite;
+}

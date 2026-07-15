@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "API Tester"
+version = "1.0.0"
+id = "artifacts/api-tester"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25163
+
+[services.development]
+run = "pnpm --filter @workspace/api-tester run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/api-tester", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/api-tester/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25163"
+BASE_PATH = "/"
