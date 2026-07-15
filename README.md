@@ -147,7 +147,26 @@ Go back to: `https://api.github.com/users/octocat`
 **Value**: PostmanLite-Test
 
 ---
+## Testing WebSocket Support
 
+Use these free public WebSocket echo servers to test the connect → send → receive → close cycle — no auth required, no setup needed.
+
+### 1. Echo Server (simplest)
+wss://echo.websocket.org
+Connect, send any message, and you'll get the exact same message echoed back immediately. This is the fastest way to confirm the core WebSocket plumbing works end-to-end.
+
+### 2. Postman's Public Echo Server
+wss://ws.postman-echo.com/raw
+Same behavior — echoes raw messages back. Included since this project is a Postman-inspired tool.
+
+**Suggested test flow:**
+1. Connect to `wss://echo.websocket.org`
+2. Send a message (e.g. `hello world`) — confirm it echoes back
+3. Send 2–3 messages in a row — confirm none are dropped or reordered
+4. Disconnect — confirm the UI reflects the closed state cleanly
+5. Try connecting to an invalid URL (e.g. `wss://this-does-not-exist.invalid`) — confirm a clean error state, not a hang or crash
+Want me to also add matching sections for testing the HTTP proxy (e.g. public REST APIs like https://jsonplaceholder.typicode.com or https://api.github.com, plus the GitHub User-Agent gotcha) so your README has one consistent "how to test this app" section covering both HTTP and WebSocket?IN one paraTesting WebSocket Support: To verify the WebSocket feature end-to-end, connect to a free public echo server such as wss://echo.websocket.org or Postman's own wss://ws.postman-echo.com/raw — both simply echo back whatever message you send, so you can confirm the full connect → send → receive → close cycle works correctly. Send a test message (e.g. hello world) and confirm it's echoed back immediately, try sending a few messages in a row to check none are dropped or reordered, then disconnect and confirm the UI reflects the closed state cleanly; you can also test error handling by connecting to an invalid URL like wss://this-does-not-exist.invalid and confirming it fails gracefully rather than hanging.
+---
 ## How to use it
 
 1. **Build a request** — pick an HTTP method, type a URL, and add any params / headers / body you need.
